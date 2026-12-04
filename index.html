@@ -6,20 +6,83 @@
     <!-- ไม่มีไอคอนของเว็บ กำหนดค่าว่างไว้เพื่อไม่ให้ Browser ขอ favicon.ico -->
     <link rel="icon" href="data:," />
     <title>ระบบยืม-คืนอุปกรณ์</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <main>
-      <h1>ระบบยืม-คืนอุปกรณ์</h1>
+    <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
 
-      <!-- CP4: เปลี่ยน ... เป็นชื่อของตัวเอง (ไม่ต้องใส่รหัสนักศึกษา) -->
-      <p id="developer">ผู้พัฒนา: กิตติธัช เข็มนาค</p>
+    <main class="container">
+      <header class="hero">
+        <span class="eyebrow">Equipment Inventory</span>
+        <h1>ระบบยืม-คืนอุปกรณ์</h1>
+        <!-- CP4: เปลี่ยน ... เป็นชื่อของตัวเอง (ไม่ต้องใส่รหัสนักศึกษา) -->
+        <p id="developer">ผู้พัฒนา: กิตติธัช เข็มนาค</p>
+      </header>
 
-      <p id="summary">กำลังโหลดข้อมูล</p>
+      <section class="overview" aria-label="สรุปสถานะอุปกรณ์">
+        <div class="summary-card">
+          <p id="summary">กำลังโหลดข้อมูล</p>
+          <div class="stat-pills" id="stat-pills" aria-live="polite">
+            <span class="stat-pill stat-pill--available">
+              <span class="dot"></span>
+              ว่าง <strong id="stat-available">-</strong>
+            </span>
+            <span class="stat-pill stat-pill--borrowed">
+              <span class="dot"></span>
+              ถูกยืม <strong id="stat-borrowed">-</strong>
+            </span>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <svg
+              class="search-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="ค้นหาชื่ออุปกรณ์..."
+              aria-label="ค้นหาชื่ออุปกรณ์"
+            />
+          </div>
+
+          <div class="filter-group" role="group" aria-label="กรองตามสถานะ">
+            <button type="button" class="filter-btn is-active" data-filter="all">
+              ทั้งหมด
+            </button>
+            <button type="button" class="filter-btn" data-filter="available">
+              ว่าง
+            </button>
+            <button type="button" class="filter-btn" data-filter="borrowed">
+              ถูกยืม
+            </button>
+          </div>
+        </div>
+      </section>
 
       <!-- CP5: รายการอุปกรณ์จะแสดงในกล่องนี้ -->
       <ul id="equipment-list"></ul>
+      <p id="empty-state" class="empty-state" hidden>ไม่พบอุปกรณ์ที่ตรงกับเงื่อนไข</p>
     </main>
+
     <script type="module" src="/main.js"></script>
   </body>
 </html>

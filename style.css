@@ -1,5 +1,37 @@
+/* ตั้งค่าพื้นฐานและ Design Tokens */
+:root {
+  --bg-page: #f4f6fb;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-solid: #ffffff;
+  --surface-muted: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-subtle: rgba(148, 163, 184, 0.22);
+  --border-strong: rgba(99, 102, 241, 0.35);
 
-/* ตั้งค่าพื้นฐาน */
+  --accent: #4f46e5;
+  --accent-soft: #eef2ff;
+  --accent-text: #4338ca;
+
+  --available-bg: #ecfdf5;
+  --available-text: #047857;
+  --available-dot: #10b981;
+  --available-border: rgba(16, 185, 129, 0.25);
+
+  --borrowed-bg: #fff1f2;
+  --borrowed-text: #be123c;
+  --borrowed-dot: #f43f5e;
+  --borrowed-border: rgba(244, 63, 94, 0.25);
+
+  --shadow-container: 0 24px 60px -15px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 4px 16px -4px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 18px 34px -12px rgba(79, 70, 229, 0.16);
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -7,85 +39,412 @@
 }
 
 body {
-  font-family: "Segoe UI", Tahoma, sans-serif;
-  background: linear-gradient(135deg, #e0eaff, #f3e8ff);
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', 'Segoe UI', Tahoma, sans-serif;
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(at 15% 10%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
+    radial-gradient(at 85% 15%, rgba(14, 165, 233, 0.12) 0px, transparent 48%),
+    radial-gradient(at 50% 90%, rgba(168, 85, 247, 0.1) 0px, transparent 50%);
   min-height: 100vh;
-  padding: 50px 20px;
-  color: #1e293b;
+  padding: 48px 20px;
+  color: var(--text-primary);
+  line-height: 1.5;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* กล่องหลัก */
-main {
-  max-width: 850px;
-  margin: auto;
-  background: white;
+/* แสงฟุ้งพื้นหลังเพิ่มมิติ */
+.bg-orb {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(70px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-orb-1 {
+  width: 340px;
+  height: 340px;
+  background: #c7d2fe;
+  top: -100px;
+  left: -80px;
+}
+
+.bg-orb-2 {
+  width: 320px;
+  height: 320px;
+  background: #bae6fd;
+  bottom: -100px;
+  right: -60px;
+}
+
+/* กล่องหลักแบบ Glassmorphism */
+main.container {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   padding: 40px;
-  border-radius: 24px;
-  box-shadow: 0 15px 40px rgba(50, 70, 120, 0.12);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-container);
 }
 
-/* หัวข้อ */
+/* ส่วนหัว */
+.hero {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
 h1 {
-  font-size: 32px;
-  color: #4f46e5;
-  margin-bottom: 15px;
-  text-align: center;
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 10px;
 }
 
-/* ชื่อผู้พัฒนา */
 #developer {
-  text-align: center;
-  color: #64748b;
-  margin-bottom: 30px;
+  display: inline-block;
+  color: var(--text-muted);
   font-size: 14px;
+  font-weight: 500;
+  background: rgba(241, 245, 249, 0.8);
+  border: 1px solid var(--border-subtle);
+  padding: 6px 16px;
+  border-radius: 999px;
 }
 
-/* สรุปข้อมูล */
+/* แถบสรุปและเครื่องมือค้นหา/กรอง */
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.summary-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+  border: 1px solid var(--border-subtle);
+  padding: 18px 22px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
 #summary {
-  background: #eef2ff;
-  color: #4338ca;
-  padding: 18px;
-  border-radius: 14px;
-  font-weight: bold;
-  margin-bottom: 25px;
-  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.stat-pill strong {
+  font-weight: 700;
+}
+
+.stat-pill--available {
+  background: var(--available-bg);
+  color: var(--available-text);
+  border: 1px solid var(--available-border);
+}
+
+.stat-pill--borrowed {
+  background: var(--borrowed-bg);
+  color: var(--borrowed-text);
+  border: 1px solid var(--borrowed-border);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stat-pill--available .dot,
+.status-badge--available .dot {
+  background: var(--available-dot);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+.stat-pill--borrowed .dot,
+.status-badge--borrowed .dot {
+  background: var(--borrowed-dot);
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.16);
+}
+
+/* แถบค้นหาและตัวกรอง */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 260px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+#search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px 0 42px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--surface-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+.filter-group {
+  display: inline-flex;
+  background: var(--surface-muted);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  gap: 4px;
+}
+
+.filter-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text-primary);
+}
+
+.filter-btn.is-active {
+  background: var(--surface-solid);
+  color: var(--accent-text);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
 }
 
 /* รายการอุปกรณ์ */
 #equipment-list {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 16px;
 }
 
 /* การ์ดอุปกรณ์ */
 #equipment-list li {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 22px;
-  transition: 0.25s;
-  line-height: 1.8;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--delay, 0ms);
 }
 
 #equipment-list li:hover {
-  transform: translateY(-5px);
-  border-color: #818cf8;
-  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.12);
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.card-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.is-borrowed .card-icon {
+  background: #f1f5f9;
+  color: var(--text-secondary);
+}
+
+.card-id {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.status-badge--available {
+  background: var(--available-bg);
+  color: var(--available-text);
+}
+
+.status-badge--borrowed {
+  background: var(--borrowed-bg);
+  color: var(--borrowed-text);
+}
+
+.card-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 36px 16px;
+  background: rgba(248, 250, 252, 0.8);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-lg);
+  font-size: 15px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* หน้าจอมือถือ */
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   body {
     padding: 20px 12px;
   }
 
-  main {
-    padding: 25px 18px;
+  main.container {
+    padding: 24px 18px;
+    border-radius: 20px;
   }
 
-  h1 {
-    font-size: 25px;
+  .summary-card {
+    padding: 16px;
+  }
+
+  .filter-group {
+    width: 100%;
+  }
+
+  .filter-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  #equipment-list {
+    grid-template-columns: 1fr;
   }
 }
