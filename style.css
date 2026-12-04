@@ -1,24 +1,91 @@
-body {
+
+/* ตั้งค่าพื้นฐาน */
+* {
   margin: 0;
-  padding: 32px 16px;
-  font-family: system-ui, sans-serif;
-  background: #f5f5f5;
-  color: #111111;
+  padding: 0;
+  box-sizing: border-box;
 }
 
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: linear-gradient(135deg, #e0eaff, #f3e8ff);
+  min-height: 100vh;
+  padding: 50px 20px;
+  color: #1e293b;
+}
+
+/* กล่องหลัก */
 main {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 24px;
-  background: #ffffff;
-  border-radius: 12px;
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(50, 70, 120, 0.12);
 }
 
-/* CP4 รอบที่สอง: ลองเปลี่ยนสีของหัวข้อ เช่น #c2410c */
+/* หัวข้อ */
 h1 {
-  color: #1f4e8c;
+  font-size: 32px;
+  color: #4f46e5;
+  margin-bottom: 15px;
+  text-align: center;
 }
 
-li {
-  padding: 4px 0;
+/* ชื่อผู้พัฒนา */
+#developer {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+/* สรุปข้อมูล */
+#summary {
+  background: #eef2ff;
+  color: #4338ca;
+  padding: 18px;
+  border-radius: 14px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* รายการอุปกรณ์ */
+#equipment-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* การ์ดอุปกรณ์ */
+#equipment-list li {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px;
+  transition: 0.25s;
+  line-height: 1.8;
+}
+
+#equipment-list li:hover {
+  transform: translateY(-5px);
+  border-color: #818cf8;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.12);
+}
+
+/* หน้าจอมือถือ */
+@media (max-width: 600px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  main {
+    padding: 25px 18px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
 }
